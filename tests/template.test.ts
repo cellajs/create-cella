@@ -11,9 +11,10 @@ describe('pickLatestReleaseTag', () => {
     expect(pickLatestReleaseTag(['create-cella-0.2.3', 'archive/pre-release', '0.18.1'])).toBe('0.18.1');
   });
 
-  it("sorts as git's version order does: a pre-release after its release, the v prefix after bare versions", () => {
-    expect(pickLatestReleaseTag(['1.0.0-rc.1', '1.0.0'])).toBe('1.0.0-rc.1');
-    expect(pickLatestReleaseTag(['v0.5.0', '0.6.0'])).toBe('v0.5.0');
+  it('skips a pre-release and compares a v-prefixed version by its number', () => {
+    expect(pickLatestReleaseTag(['1.0.0', '1.1.0-rc.1', '1.0.0-rc.1'])).toBe('1.0.0');
+    expect(pickLatestReleaseTag(['v0.5.0', '0.6.0', 'v0.10.0'])).toBe('v0.10.0');
+    expect(pickLatestReleaseTag(['v0.5.0', '0.6.0'])).toBe('0.6.0');
   });
 
   it('returns null when no tag is a release', () => {

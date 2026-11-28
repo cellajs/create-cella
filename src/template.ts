@@ -15,13 +15,17 @@ export function githubGitUrl(template: string): string {
   return `https://github.com/${owner}/${repo}.git`;
 }
 
-/** A version, with or without the `v` prefix; `create-cella-0.2.3` and `archive/pre-release` start with a name. */
-const releaseTagPattern = /^v?\d[\w.+-]*$/;
+/**
+ * A `major.minor.patch` version, with or without the `v` prefix; a pre-release (`1.0.0-rc.1`), `create-cella-0.2.3`
+ * and `archive/pre-release` are none.
+ */
+const releaseTagPattern = /^v?\d+\.\d+\.\d+$/;
 
-/** The highest release tag, in git's `version:refname` order as `pnpm cella upgrade` sorts them, or null. */
+/** The highest release tag by version number, the `v` prefix aside, as `pnpm cella upgrade` picks it, or null. */
 export function pickLatestReleaseTag(tags: string[]): string | null {
+  const version = (tag: string) => tag.replace(/^v/, '');
   const releases = tags.filter((tag) => releaseTagPattern.test(tag));
-  return releases.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1) ?? null;
+  return releases.sort((a, b) => version(a).localeCompare(version(b), 'en', { numeric: true })).at(-1) ?? null;
 }
 
 /**
