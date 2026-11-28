@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.3](https://github.com/cellajs/create-cella/compare/create-cella-0.6.2...create-cella-0.6.3) (2026-11-28)
+
+
+### 🐞 Bug fixes
+
+* a new app never starts from a pre-release tag, and a v-prefixed tag sorts by its number ([#61](https://github.com/cellajs/create-cella/issues/61)) ([adc408f](https://github.com/cellajs/create-cella/commit/adc408f340468bf4143a2bac1e1dcb283bdbcde3))
+
 ## [0.6.2](https://github.com/cellajs/create-cella/compare/create-cella-0.6.1...create-cella-0.6.2) (2026-11-18)
 
 
