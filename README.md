@@ -8,7 +8,7 @@ CLI tool to create a new app from [the cella template](https://github.com/cellaj
 pnpm create @cellajs/cella my-app
 ```
 
-The directory must be new or empty, and its name becomes the app's slug: lowercase letters and digits, starting with a letter, single hyphens between parts and at least 4 characters besides hyphens. A run that fails or is interrupted removes what it wrote.
+The directory must be new or empty. The name becomes the app's slug.
 
 ## CLI Options
 
@@ -27,7 +27,7 @@ pnpm create @cellajs/cella [directory] [options]
 ## What It Does
 
 1. Creates a new app from a cella template snapshot
-2. Lets you choose an app number that is free on this machine, and the seed admin email
+2. Lets you choose an app number (port offset) and the seed admin email
 3. Cleans the template, generates the app's config and points coding agents at the template's rules and skills
 4. Initializes a fresh git repository with an initial commit
 5. Adds the cella upstream remote for `pnpm cella upgrade`
