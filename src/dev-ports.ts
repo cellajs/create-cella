@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
  */
 export const appPorts = (index: number) => ({
   frontend: 3000 + index,
-  drizzleStudio: 3983 + index,
+  drizzleStudio: 7006 + index,
   services: Array.from({ length: 7 }, (_, i) => 4000 + index * 10 + i),
   databases: [5432 + index * 10, 5434 + index * 10],
 });
@@ -28,9 +28,9 @@ interface SiblingApp {
 
 /**
  * The dev ports of the cella apps beside `targetFolder`, found by their `shared/config/config.development.ts`. The
- * frontend port sits in that file's `origin`, or `frontendUrl` in older apps; the backend port in
- * `services.backend.port` of `config.default.ts`, or `devPorts` in either file before that, or `backendUrl` on a port
- * of its own before that; `devAppIndex` in the default config moves whatever ports the files carry.
+ * frontend port sits in that file's `origin`, a constant or a property, or `frontendUrl` in older apps; the backend
+ * port in `services.backend.port` of `config.default.ts`, or `devPorts` in either file before that, or `backendUrl` on
+ * a port of its own before that; `devAppIndex` in the default config moves whatever ports the files carry.
  */
 export async function detectUsedPorts(targetFolder: string): Promise<SiblingApp[]> {
   const parentDir = dirname(targetFolder);
@@ -40,7 +40,7 @@ export async function detectUsedPorts(targetFolder: string): Promise<SiblingApp[
   for (const name of siblings) {
     const configDir = join(parentDir, name, 'shared/config');
     const development = await readFile(join(configDir, 'config.development.ts'), 'utf8').catch(() => null);
-    const frontendMatch = development?.match(/(?:origin|frontendUrl):\s*'http:\/\/localhost:(\d+)/);
+    const frontendMatch = development?.match(/(?:origin|frontendUrl)\s*[:=]\s*'http:\/\/localhost:(\d+)/);
     if (!development || !frontendMatch) continue;
     const defaults = await readFile(join(configDir, 'config.default.ts'), 'utf8').catch(() => '');
     const frontend = Number(frontendMatch[1]);
