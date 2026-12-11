@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.4](https://github.com/cellajs/create-cella/compare/create-cella-0.6.3...create-cella-0.6.4) (2026-12-11)
+
+
+### 🎉 New features
+
+* a new app's changelog docs page imports its own changelog ([#65](https://github.com/cellajs/create-cella/issues/65)) ([ac4e030](https://github.com/cellajs/create-cella/commit/ac4e0300ee1de62aa3288aef1e473db2fce5ef2b))
+
+
+### 🐞 Bug fixes
+
+* the app index prompt finds sibling apps made from cella 0.49.0 on, and probes Drizzle Studio's port ([#66](https://github.com/cellajs/create-cella/issues/66)) ([eb1df53](https://github.com/cellajs/create-cella/commit/eb1df5333110b295448af4b626982f16ab29b855))
+
 ## [0.6.3](https://github.com/cellajs/create-cella/compare/create-cella-0.6.2...create-cella-0.6.3) (2026-11-28)
 
 
