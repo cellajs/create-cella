@@ -55,7 +55,7 @@ describe('detectUsedPorts', () => {
       threeThousand,
       `export const config = {\n  devAppIndex: 6,\n  ${templatePorts}\n};\n`,
     );
-    // The origin and the service ports, as the template has them, moved by devAppIndex
+    // The origin as a property and the service ports, as templates before 0.49.0 have them, moved by devAppIndex
     writeApp(
       parent,
       'app-services',

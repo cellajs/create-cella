@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import git from 'isomorphic-git';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { detectUsedPorts } from '../src/dev-ports';
 import { fetchLatestRelease } from '../src/template';
 
 /**
@@ -109,6 +110,14 @@ describe('create-cella e2e', () => {
       expect(content).toContain('upstreamUrl');
       expect(content).not.toContain('forks:');
       expect(content).not.toContain('raak');
+    });
+  });
+
+  // The next app created beside this one reads its ports from the config files the template has today
+  describe('sibling detection', () => {
+    it('should find this app and its ports from a folder beside it', async () => {
+      const siblings = await detectUsedPorts(join(tmpdir(), `${appName}-next`));
+      expect(siblings.find(({ project }) => project === appName)).toMatchObject({ frontend: 3000, backend: 4000 });
     });
   });
 
