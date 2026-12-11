@@ -33,7 +33,8 @@ interface Manifest {
   copy: Record<string, string>;
   /** Template path to the symlink's path in the app. */
   link: Record<string, string>;
-  edit: Record<(typeof editNames)[number], string>;
+  /** An older template names no `changelogPage`: the app keeps that page as the template has it. */
+  edit: Record<(typeof editNames)[number], string> & { changelogPage?: string };
 }
 
 /** @throws When the template has no manifest, or its manifest names no path for an edit this version makes. */
@@ -113,6 +114,16 @@ export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }
     });
     await edit(paths.releaseManifest, (file) => fs.writeFile(file, `{\n  ".": "${initialVersion}"\n}\n`, 'utf8'));
     await fs.writeFile(at('CHANGELOG.md'), '# Changelog\n', 'utf8');
+    // The docs page shows the app's releases, and the reload prompt names a new version from that page's headings
+    const { changelogPage } = paths;
+    if (changelogPage) {
+      const changelog = posix.relative(posix.dirname(changelogPage), 'CHANGELOG.md');
+      await rewrite(changelogPage, (source) =>
+        source
+          .replace(/^(import \w+ from ['"])[^'"]+\.md(['"])/m, `$1${changelog}$2`)
+          .replace(/^description: .*$/m, `description: Release notes for ${displayName}.`),
+      );
+    }
 
     // `pnpm cella upgrade` never merges this file, so the list goes once here
     await rewrite(paths.cliConfig, stripForks);

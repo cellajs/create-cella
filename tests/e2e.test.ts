@@ -89,6 +89,12 @@ describe('create-cella e2e', () => {
       const config = JSON.parse(readFileSync(join(targetFolder, '.github/release-please-config.json'), 'utf-8'));
       expect(config.packages['.']['changelog-path']).toBe('CHANGELOG.md');
     });
+
+    // The reload prompt reads the version it announces from the changelog this page imports
+    it('should point the changelog docs page at the root CHANGELOG.md', () => {
+      const page = readFileSync(join(targetFolder, 'frontend/src/content/docs/changelog.mdx'), 'utf-8');
+      expect(page).toMatch(/^import \w+ from ['"]\.\.\/\.\.\/\.\.\/\.\.\/CHANGELOG\.md['"]/m);
+    });
   });
 
   // `pnpm cella upgrade` finds the template under this remote, and its first merge base in the root commit's trailer
