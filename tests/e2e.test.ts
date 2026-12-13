@@ -110,6 +110,11 @@ describe('create-cella e2e', () => {
     });
   });
 
+  it('should not report to the monitoring project of the template', () => {
+    const content = readFileSync(join(targetFolder, 'shared/config/config.development.ts'), 'utf-8');
+    expect(content).not.toMatch(/\bdsn:/);
+  });
+
   describe('upgrade config', () => {
     it('should not carry the apps the template itself upgrades', () => {
       const content = readFileSync(join(targetFolder, 'cella', 'cella.config.ts'), 'utf-8');
