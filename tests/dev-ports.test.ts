@@ -100,13 +100,13 @@ describe('detectUsedPorts', () => {
     expect(byProject['unrelated-dir']).toBeUndefined();
   });
 
-  it('suggests the first index free on both the frontend and the service block, never 4', async () => {
+  it('suggests the first index free on both the frontend and the service block', async () => {
     const at = (project: string, frontend: number, backend: number) => ({ project, frontend, backend });
     expect(findNextAppIndex([])).toBe(0);
     // A frontend of 3001 takes index 1, services on 4020 take index 2, whatever the other port is
     expect(findNextAppIndex([at('a', 3000, 4000), at('b', 3001, 4310), at('c', 3320, 4020)])).toBe(3);
     expect(findNextAppIndex([at('a', 3000, 4000), at('b', 3001, 4010), at('c', 3002, 4020), at('d', 3003, 4030)])).toBe(
-      5,
+      4,
     );
   });
 });

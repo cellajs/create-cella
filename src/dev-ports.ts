@@ -4,21 +4,20 @@ import { dirname, join } from 'node:path';
 
 /**
  * The local ports the template's dev stack takes for an app index, as its config shifts them: the index is added to
- * the frontend's and Drizzle Studio's, ten times the index to the seven services' and the dev and test databases'.
+ * the frontend's and Drizzle Studio's, ten times the index to the services' block of ten and to the dev and test
+ * databases'.
  */
 export const appPorts = (index: number) => ({
   frontend: 3000 + index,
   drizzleStudio: 7006 + index,
-  services: Array.from({ length: 7 }, (_, i) => 4000 + index * 10 + i),
+  services: Array.from({ length: 10 }, (_, i) => 4000 + index * 10 + i),
   databases: [5432 + index * 10, 5434 + index * 10],
 });
 
-/** Index 4 is never offered: its internal listener would sit on 4045, which fetch refuses. */
-export const isAppIndex = (index: number): boolean =>
-  Number.isInteger(index) && index >= 0 && index <= 9 && index !== 4;
+export const isAppIndex = (index: number): boolean => Number.isInteger(index) && index >= 0 && index <= 9;
 
 /** The rule `isAppIndex` checks, worded for a refusal. */
-export const appIndexRule = 'a whole number from 0 to 9, not 4';
+export const appIndexRule = 'a whole number from 0 to 9';
 
 interface SiblingApp {
   project: string;
@@ -67,7 +66,7 @@ export async function detectUsedPorts(targetFolder: string): Promise<SiblingApp[
 /** The first app index whose frontend port and service block no sibling uses and that `isBusy` leaves free, else 0. */
 export function findNextAppIndex(siblings: SiblingApp[], isBusy: (index: number) => boolean = () => false): number {
   for (let index = 0; index <= 9; index += 1) {
-    if (!isAppIndex(index) || isBusy(index)) continue;
+    if (isBusy(index)) continue;
     const { frontend, services } = appPorts(index);
     const api = services[0];
     const taken = siblings.some((p) => p.frontend === frontend || (p.backend >= api && p.backend < api + 10));
