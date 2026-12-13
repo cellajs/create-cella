@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.5](https://github.com/cellajs/create-cella/compare/create-cella-0.6.4...create-cella-0.6.5) (2026-12-13)
+
+
+### 🎉 New features
+
+* an app can take number 4 ([#71](https://github.com/cellajs/create-cella/issues/71)) ([3e2eae0](https://github.com/cellajs/create-cella/commit/3e2eae0f96ce47dea9eab9dd56f0bc3fbf0524b5))
+
+
+### 🐞 Bug fixes
+
+* a new app drops the template's monitoring DSN, and the app index prompt finds apps on the current template ([#69](https://github.com/cellajs/create-cella/issues/69)) ([50c6dc5](https://github.com/cellajs/create-cella/commit/50c6dc5445446931d095b22c4e5f2642b2a1b652))
+
 ## [0.6.4](https://github.com/cellajs/create-cella/compare/create-cella-0.6.3...create-cella-0.6.4) (2026-12-11)
 
 
