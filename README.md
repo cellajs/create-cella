@@ -19,7 +19,7 @@ pnpm create @cellajs/cella [directory] [options]
 | Option | Description |
 | --- | --- |
 | `--template <path>` | Use a custom template: a local git checkout or `github:user/repo` |
-| `--app-index <number>` | Set this app's number for its dev ports, a whole number from 0 to 9, not 4 |
+| `--app-index <number>` | Set this app's number for its dev ports, a whole number from 0 to 9 |
 | `--admin-email <email>` | Set email for system admin seed user |
 | `-v, --version` | Output current version |
 | `-h, --help` | Display help message |
