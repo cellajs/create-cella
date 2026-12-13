@@ -28,9 +28,10 @@ interface SiblingApp {
 
 /**
  * The dev ports of the cella apps beside `targetFolder`, found by their `shared/config/config.development.ts`. The
- * frontend port sits in that file's `origin`, a constant or a property, or `frontendUrl` in older apps; the backend
- * port in `services.backend.port` of `config.default.ts`, or `devPorts` in either file before that, or `backendUrl` on
- * a port of its own before that; `devAppIndex` in the default config moves whatever ports the files carry.
+ * frontend port sits in `services.frontend.port` of `config.default.ts`, or as a literal in the development file's
+ * `origin` or `frontendUrl` in older apps; the backend port in `services.backend.port` of `config.default.ts`, or
+ * `devPorts` in either file before that, or `backendUrl` on a port of its own before that; `devAppIndex` in the default
+ * config moves whatever ports the files carry.
  */
 export async function detectUsedPorts(targetFolder: string): Promise<SiblingApp[]> {
   const parentDir = dirname(targetFolder);
@@ -40,9 +41,12 @@ export async function detectUsedPorts(targetFolder: string): Promise<SiblingApp[
   for (const name of siblings) {
     const configDir = join(parentDir, name, 'shared/config');
     const development = await readFile(join(configDir, 'config.development.ts'), 'utf8').catch(() => null);
-    const frontendMatch = development?.match(/(?:origin|frontendUrl)\s*[:=]\s*'http:\/\/localhost:(\d+)/);
-    if (!development || !frontendMatch) continue;
+    if (!development) continue;
     const defaults = await readFile(join(configDir, 'config.default.ts'), 'utf8').catch(() => '');
+    const frontendMatch =
+      development.match(/(?:origin|frontendUrl)\s*[:=]\s*'http:\/\/localhost:(\d+)/) ??
+      defaults.match(/frontend:\s*\{[^}]*?\bport:\s*(\d+)/);
+    if (!frontendMatch) continue;
     const frontend = Number(frontendMatch[1]);
     const index = Number(defaults.match(/devAppIndex:\s*(\d+)/)?.[1] ?? 0);
     const servicePattern = /backend:\s*\{[^}]*?\bport:\s*(\d+)/;

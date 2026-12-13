@@ -33,8 +33,8 @@ interface Manifest {
   copy: Record<string, string>;
   /** Template path to the symlink's path in the app. */
   link: Record<string, string>;
-  /** An older template names no `changelogPage`: the app keeps that page as the template has it. */
-  edit: Record<(typeof editNames)[number], string> & { changelogPage?: string };
+  /** An older template names no `changelogPage` or `developmentConfig`: the app keeps that file as the template has it. */
+  edit: Record<(typeof editNames)[number], string> & { changelogPage?: string; developmentConfig?: string };
 }
 
 /** @throws When the template has no manifest, or its manifest names no path for an edit this version makes. */
@@ -92,6 +92,13 @@ export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }
       await fs.writeFile(at(paths.config), config, 'utf8');
       await fs.rm(file);
     });
+
+    // The template's local monitoring project: an app that kept its DSN would report its errors as the template's
+    if (paths.developmentConfig) {
+      await rewrite(paths.developmentConfig, (source) =>
+        source.replace(/^\n?(?:[ \t]*\/\/[^\n]*\n)?[ \t]*monitoring:[^\n]*\n/m, ''),
+      );
+    }
 
     // The app's own identity: the template's metadata keys stay, emptied, for the app to fill in
     await rewrite('package.json', (source) => {

@@ -62,6 +62,13 @@ describe('detectUsedPorts', () => {
       "export const development = {\n  origin: 'http://localhost:3000',\n};\n",
       'export const config = {\n  devAppIndex: 2,\n  services: {\n    frontend: { enabled: true, port: 3000 },\n    backend: { enabled: true, port: 4000, internalPort: 4005 },\n  },\n};\n',
     );
+    // The origin built from the frontend service's port, so the development file holds no literal (templates after 0.53.0)
+    writeApp(
+      parent,
+      'app-service-origin',
+      'export const development = {\n  origin: serviceOrigin(config.services.frontend.port),\n};\n',
+      'export const config = {\n  devAppIndex: 7,\n  services: {\n    frontend: { enabled: true, port: 3000 },\n    backend: { enabled: true, port: 4000, internalPort: 4005 },\n  },\n};\n',
+    );
     // Literal ports in both files, as raak has them: frontend on +1, services on +10
     writeApp(
       parent,
@@ -88,6 +95,7 @@ describe('detectUsedPorts', () => {
     expect(byProject['app-sameorigin-bare']).toMatchObject({ frontend: 3030, backend: 4030 });
     expect(byProject['app-index']).toMatchObject({ frontend: 3006, backend: 4060 });
     expect(byProject['app-services']).toMatchObject({ frontend: 3002, backend: 4020 });
+    expect(byProject['app-service-origin']).toMatchObject({ frontend: 3007, backend: 4070 });
     expect(byProject['app-literal-default']).toMatchObject({ frontend: 3001, backend: 4010 });
     expect(byProject['unrelated-dir']).toBeUndefined();
   });
