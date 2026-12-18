@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
-import { input, select } from '@inquirer/prompts';
+import input from '@inquirer/input';
+import select from '@inquirer/select';
 import pc from './colors';
 import { appIndexRule, appPorts, detectUsedPorts, findBusyPorts, findNextAppIndex, isAppIndex } from './dev-ports';
 import { confirmChoice, warn } from './display';
