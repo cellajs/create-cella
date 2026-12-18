@@ -51,7 +51,7 @@ async function readManifest(targetFolder: string): Promise<Manifest> {
 
 /**
  * Turn the template's files in `targetFolder` into the app's: its name, index and admin email in the config and the
- * `.env`, its own release state, the quickstart as README, and none of the template's own repos, migrations or stack.
+ * `.env`, its own release state, the quickstart as README, and none of the template's own repos or stack.
  * @returns The template paths it expected and did not find; a template without one skips that edit.
  */
 export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }: Answers): Promise<string[]> {
@@ -140,7 +140,7 @@ export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }
       await fs.writeFile(file.replace(/\.example$/, ''), env, 'utf8');
     });
 
-    // What an app starts without: the template's own migrations, and its stack file with the template's encryption salt
+    // What an app starts without: the content of the folders the template names, and its stack file with the template's encryption salt
     for (const folder of empty) {
       await edit(folder, async (dir) => {
         const entries = await fs.readdir(dir);

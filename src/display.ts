@@ -1,4 +1,5 @@
-import { relative } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import packageJson from '../package.json' with { type: 'json' };
 import type { Answers } from './answers';
 import pc from './colors';
@@ -75,9 +76,19 @@ export function warn(message: string): void {
   spin();
 }
 
+/** The commands of the Run section in the app's README, which the template's quickstart became; none without that section. */
+function runCommands(targetFolder: string): string[] {
+  const readme = join(targetFolder, 'README.md');
+  const block = existsSync(readme) ? /^## Run\n[^`]*```\w*\n([^`]*)```/m.exec(readFileSync(readme, 'utf8')) : null;
+  if (!block) return [];
+  return block[1]
+    .split('\n')
+    .map((line) => line.replace(/\s+#.*$/, '').trim())
+    .filter(Boolean);
+}
+
 export function showNextSteps({ name, targetFolder, appIndex, adminEmail }: Answers): void {
   const path = relative(process.cwd(), targetFolder);
-  const and = pc.dim('&&');
 
   console.info();
   console.info(`${checkMark} ${pc.bold(`created ${name}`)}`);
@@ -86,9 +97,7 @@ export function showNextSteps({ name, targetFolder, appIndex, adminEmail }: Answ
   console.info(divider);
   console.info();
   if (path) console.info(`${pc.dim('$')} cd ${pc.cyan(path)}`);
-  console.info(`${pc.dim('$')} ${pc.cyan('pnpm install')}`);
-  console.info(`${pc.dim('$')} ${pc.cyan('pnpm generate')}`);
-  console.info(`${pc.dim('$')} ${pc.cyan('pnpm docker')} ${and} ${pc.cyan('pnpm seed')} ${and} ${pc.cyan('pnpm dev')}`);
+  for (const command of runCommands(targetFolder)) console.info(`${pc.dim('$')} ${pc.cyan(command)}`);
   console.info();
   console.info(
     `${pc.gray('Then open')} ${pc.cyan(`http://localhost:${appPorts(appIndex).frontend}`)} ${pc.gray('and sign in as')} ${pc.cyan(adminEmail)}${pc.gray(': the magic link is printed in the pnpm dev output.')}`,

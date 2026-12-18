@@ -68,7 +68,7 @@ export async function askAnswers({ directory, template, ...flags }: Flags): Prom
   confirmChoice('App index', formatAppIndex(appIndex));
   const busyPorts = await findBusyPorts(appIndex);
   if (busyPorts.length > 0) {
-    warn(`In use on this machine: ${busyPorts.join(', ')}. Stop what holds them before pnpm docker and pnpm dev.`);
+    warn(`In use on this machine: ${busyPorts.join(', ')}. Stop what holds them before pnpm seed and pnpm dev.`);
     console.info();
   }
 
