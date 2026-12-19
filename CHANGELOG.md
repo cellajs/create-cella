@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.6](https://github.com/cellajs/create-cella/compare/create-cella-0.6.5...create-cella-0.6.6) (2026-12-18)
+
+
+### 🎉 New features
+
+* a new app's next steps are the commands of its README Run section ([#73](https://github.com/cellajs/create-cella/issues/73)) ([7bb5bec](https://github.com/cellajs/create-cella/commit/7bb5bec7f1343028d6191f0041a83763ad72b483))
+
 ## [0.6.5](https://github.com/cellajs/create-cella/compare/create-cella-0.6.4...create-cella-0.6.5) (2026-12-13)
 
 
