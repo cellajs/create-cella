@@ -6,9 +6,9 @@ import git from 'isomorphic-git';
 import { afterAll, describe, expect, it } from 'vitest';
 
 /**
- * Packs this package, installs the tarball into a throwaway folder, so its dependencies resolve from its own
- * package.json, and runs the installed bin against the real `github:cellajs/cella` template over the network. This
- * proves the packed files, the bin and the dependency closure, which a `node index.js` run inside the repo cannot.
+ * Packs this package, installs the tarball into a throwaway folder, where no other package stands beside it, and runs
+ * the installed bin against the real `github:cellajs/cella` template over the network. This proves the packed files,
+ * the bin and a bundle that inlines every package it needs, which a `node index.js` run inside the repo cannot.
  * `test:release` and `prepublishOnly` run it; the default `pnpm test` leaves it out.
  */
 describe('release smoke', () => {

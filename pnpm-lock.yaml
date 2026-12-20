@@ -7,26 +7,22 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
+      '@biomejs/biome':
+        specifier: ^2.6.11
+        version: 2.6.11
       '@inquirer/input':
         specifier: ^7.0.0
         version: 7.0.0(@types/node@26.6.12)
       '@inquirer/select':
         specifier: ^7.0.0
         version: 7.0.0(@types/node@26.6.12)
-      commander:
-        specifier: ^15.1.0
-        version: 15.1.0
-      isomorphic-git:
-        specifier: ^1.45.13
-        version: 1.45.13
-    devDependencies:
-      '@biomejs/biome':
-        specifier: ^2.6.11
-        version: 2.6.11
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      isomorphic-git:
+        specifier: ^1.45.13
+        version: 1.45.13
       lefthook:
         specifier: ^2.3.3
         version: 2.3.3
@@ -637,10 +633,6 @@ packages:
   cli-width@4.1.0:
     resolution: {integrity: sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ==}
     engines: {node: '>= 12'}
-
-  commander@15.1.0:
-    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
-    engines: {node: '>=22.12.0'}
 
   crc-32@1.2.2:
     resolution: {integrity: sha512-ROmzCKrTnOwybPcJApAA6WBWij23HVfGVNKqqrZpuyZOHqK2CwHSvpGuyt/UNNvaIjEd8X5IFGp4Mh+Ie1IHJQ==}
@@ -1476,8 +1468,6 @@ snapshots:
   clean-git-ref@2.0.1: {}
 
   cli-width@4.1.0: {}
-
-  commander@15.1.0: {}
 
   crc-32@1.2.2: {}
 

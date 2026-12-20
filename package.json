@@ -40,15 +40,12 @@
     "test:watch": "vitest",
     "prepare": "lefthook install"
   },
-  "dependencies": {
-    "@inquirer/input": "^7.0.0",
-    "@inquirer/select": "^7.0.0",
-    "commander": "^15.1.0",
-    "isomorphic-git": "^1.45.13"
-  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@inquirer/input": "^7.0.0",
+    "@inquirer/select": "^7.0.0",
     "@types/node": "26.6.12",
+    "isomorphic-git": "^1.45.13",
     "lefthook": "^2.3.3",
     "tsdown": "^0.23.10",
     "tsx": "^4.23.16",
