@@ -3,12 +3,12 @@
 import { mkdir, readdir, rm } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { Command, InvalidArgumentError } from 'commander';
-import { appSlugRule, askAnswers, type Flags, isAppSlug, isEmail } from './answers';
 import { writeAppFiles } from './app-files';
 import { makeRepository } from './app-repo';
 import pc from './colors';
 import { appIndexRule, isAppIndex } from './dev-ports';
 import { cliName, cliVersion, showBanner, showNextSteps, step, stopSpinner, warn } from './display';
+import { appSlugRule, askInputs, type Flags, isAppSlug, isEmail } from './inputs';
 import { getTemplate } from './template';
 
 function parseFlags(): Flags {
@@ -38,8 +38,8 @@ function parseFlags(): Flags {
 async function main(): Promise<void> {
   const flags = parseFlags();
   showBanner();
-  const answers = await askAnswers(flags);
-  const { targetFolder } = answers;
+  const inputs = await askInputs(flags);
+  const { targetFolder } = inputs;
 
   // Until the app is made, a failure or a signal removes what the run wrote
   let undo = async () => {};
@@ -56,9 +56,9 @@ async function main(): Promise<void> {
     step('creating app folder');
     const createdFolder = await mkdir(targetFolder, { recursive: true });
     undo = () => removeOutput(targetFolder, createdFolder);
-    const baseCommit = await getTemplate(answers);
+    const baseCommit = await getTemplate(inputs);
     step('cleaning template');
-    missing = await writeAppFiles(answers);
+    missing = await writeAppFiles(inputs);
     step('initializing git');
     await makeRepository(targetFolder, baseCommit);
     step();
@@ -71,7 +71,7 @@ async function main(): Promise<void> {
   }
 
   if (missing.length > 0) warn(`Not in the template, skipped: ${missing.join(', ')}`);
-  showNextSteps(answers);
+  showNextSteps(inputs);
 }
 
 /** Remove what a run wrote: the folders `mkdir` made, else everything in the target, which the run only accepts empty. */

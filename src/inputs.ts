@@ -19,7 +19,7 @@ export const appSlugRule =
 /** A plain shape check: the value lands on one line of the app's `.env` and is the seed user's sign-in address. */
 export const isEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-/** What the command line answered already. */
+/** What the command line gave already. */
 export interface Flags {
   directory?: string;
   /** A local git checkout or `github:owner/repo`. */
@@ -28,7 +28,7 @@ export interface Flags {
   adminEmail?: string;
 }
 
-export interface Answers {
+export interface Inputs {
   template?: string;
   /** The release tag or branch to clone; the default branch when absent, and unused for a local template. */
   templateRef?: string;
@@ -39,12 +39,12 @@ export interface Answers {
   adminEmail: string;
 }
 
-// A prompt clears itself once answered, and `confirmChoice` keeps the answer on screen
+// A prompt clears itself once submitted, and `confirmChoice` keeps the input on screen
 const theme = { prefix: '', style: { answer: (text: string) => text } };
 const context = { clearPromptOnDone: true };
 
 /** Ask what the flags leave open, and reject a folder that is not empty. */
-export async function askAnswers({ directory, template, ...flags }: Flags): Promise<Answers> {
+export async function askInputs({ directory, template, ...flags }: Flags): Promise<Inputs> {
   // A custom template is taken as it is
   const templateRef = template ? undefined : await askTemplateRef();
 

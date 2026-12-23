@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import { dirname, join, posix, relative } from 'node:path';
-import type { Answers } from './answers';
 import { appPorts } from './dev-ports';
 import { warn } from './display';
+import type { Inputs } from './inputs';
 
 /** The version an app starts from, so release-please cuts its first release from a clean slate. */
 const initialVersion = '0.0.0';
@@ -54,7 +54,7 @@ async function readManifest(targetFolder: string): Promise<Manifest> {
  * `.env`, its own release state, the quickstart as README, and none of the template's own repos or stack.
  * @returns The template paths it expected and did not find; a template without one skips that edit.
  */
-export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }: Answers): Promise<string[]> {
+export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }: Inputs): Promise<string[]> {
   const missing: string[] = [];
   const at = (path: string) => join(targetFolder, path);
   // A template path that is not there goes into `missing`, and its edit is skipped

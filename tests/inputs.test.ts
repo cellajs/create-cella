@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAppSlug } from '../src/answers';
+import { isAppSlug } from '../src/inputs';
 
 // The template rejects any slug outside this table's rule when it first loads its config
 describe('isAppSlug', () => {

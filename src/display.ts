@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import packageJson from '../package.json' with { type: 'json' };
-import type { Answers } from './answers';
 import pc from './colors';
 import { appPorts } from './dev-ports';
+import type { Inputs } from './inputs';
 
 export const cliName = 'create cella';
 export const cliVersion = packageJson.version;
@@ -29,7 +29,7 @@ export function showBanner(): void {
   console.info(divider);
 }
 
-/** Keep the answer of a prompt that clears itself on screen. */
+/** Keep the input of a prompt that clears itself on screen. */
 export function confirmChoice(label: string, value: string): void {
   console.info(`${checkMark} ${label} · ${value}`);
   console.info();
@@ -87,7 +87,7 @@ function runCommands(targetFolder: string): string[] {
     .filter(Boolean);
 }
 
-export function showNextSteps({ name, targetFolder, appIndex, adminEmail }: Answers): void {
+export function showNextSteps({ name, targetFolder, appIndex, adminEmail }: Inputs): void {
   const path = relative(process.cwd(), targetFolder);
 
   console.info();
