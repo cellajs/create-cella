@@ -180,7 +180,7 @@ async function writeAgentEntry(targetFolder: string, link: Manifest['link']): Pr
       await fs.mkdir(dirname(file), { recursive: true });
       await fs.symlink(relative(dirname(file), join(targetFolder, target)), file);
     } catch (error) {
-      // Windows refuses a symlink without developer mode; the skills stay readable in their own folder
+      // Windows rejects a symlink without developer mode; the skills stay readable in their own folder
       warn(`skipped ${path}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
