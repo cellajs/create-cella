@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.6](https://github.com/cellajs/create-cella/compare/create-cella-0.6.5...create-cella-0.6.6) (2026-12-24)
+
+
+### 🎉 New features
+
+* a new app's next steps are the commands of its README Run section ([#73](https://github.com/cellajs/create-cella/issues/73)) ([7bb5bec](https://github.com/cellajs/create-cella/commit/7bb5bec7f1343028d6191f0041a83763ad72b483))
+
+
+### 🔧 Small improvements
+
+* create-cella says reject, input and response, as the template does ([#79](https://github.com/cellajs/create-cella/issues/79)) ([63c192a](https://github.com/cellajs/create-cella/commit/63c192afb65c4828cc3502204c3c010dddc7b56d))
+
 ## [0.6.5](https://github.com/cellajs/create-cella/compare/create-cella-0.6.4...create-cella-0.6.5) (2026-12-13)
 
 
