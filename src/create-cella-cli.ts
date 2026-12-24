@@ -2,7 +2,7 @@
 
 import { mkdir, readdir, rm } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import { Command, InvalidArgumentError } from 'commander';
+import { parseArgs } from 'node:util';
 import { writeAppFiles } from './app-files';
 import { makeRepository } from './app-repo';
 import pc from './colors';
@@ -11,28 +11,47 @@ import { cliName, cliVersion, showBanner, showNextSteps, step, stopSpinner, warn
 import { appSlugRule, askInputs, type Flags, isAppSlug, isEmail } from './inputs';
 import { getTemplate } from './template';
 
-function parseFlags(): Flags {
-  const program = new Command(cliName)
-    .version(cliVersion, '-v, --version', `output the current version of ${cliName}`)
-    .argument('[directory]', 'the directory name for the new app')
-    .usage('[directory] [options]')
-    .helpOption('-h, --help', 'display this help message')
-    .option('--template <path>', 'use a custom template (local git checkout or github:user/repo)')
-    .option('--app-index <number>', `set this app's number for its dev ports, ${appIndexRule}`, (value) => {
-      if (!isAppIndex(Number(value))) throw new InvalidArgumentError(`App index must be ${appIndexRule}`);
-      return Number(value);
-    })
-    .option('--admin-email <email>', 'set the admin email for the initial seed user', (value) => {
-      if (!isEmail(value)) throw new InvalidArgumentError('Admin email must be an address such as admin@example.com');
-      return value;
-    })
-    .parse();
+const helpText = `Usage: ${cliName} [directory] [options]
 
-  const directory = program.args[0]?.trim() || undefined;
-  if (directory && !isAppSlug(basename(resolve(directory)))) {
-    program.error(`error: invalid app name "${directory}": ${appSlugRule}.`);
+Arguments:
+  directory              the directory name for the new app
+
+Options:
+  -v, --version          output the current version of ${cliName}
+  --template <path>      use a custom template (local git checkout or github:user/repo)
+  --app-index <number>   set this app's number for its dev ports, ${appIndexRule}
+  --admin-email <email>  set the admin email for the initial seed user
+  -h, --help             display this help message`;
+
+/** The flags of the command line; an unknown option, a second directory or an invalid value throws. */
+function parseFlags(): Flags {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      version: { type: 'boolean', short: 'v' },
+      help: { type: 'boolean', short: 'h' },
+      template: { type: 'string' },
+      'app-index': { type: 'string' },
+      'admin-email': { type: 'string' },
+    },
+  });
+  if (values.help || values.version) {
+    console.info(values.help ? helpText : cliVersion);
+    process.exit(0);
   }
-  return { directory, ...program.opts<Omit<Flags, 'directory'>>() };
+  if (positionals.length > 1) throw new Error(`Too many arguments: ${positionals.join(' ')}`);
+
+  const directory = positionals[0]?.trim() || undefined;
+  if (directory && !isAppSlug(basename(resolve(directory)))) {
+    throw new Error(`Invalid app name "${directory}": ${appSlugRule}.`);
+  }
+  const appIndex = values['app-index'] === undefined ? undefined : Number(values['app-index']);
+  if (appIndex !== undefined && !isAppIndex(appIndex)) throw new Error(`App index must be ${appIndexRule}`);
+  const adminEmail = values['admin-email'];
+  if (adminEmail !== undefined && !isEmail(adminEmail)) {
+    throw new Error('Admin email must be an address such as admin@example.com');
+  }
+  return { directory, template: values.template, appIndex, adminEmail };
 }
 
 async function main(): Promise<void> {
