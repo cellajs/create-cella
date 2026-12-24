@@ -16,7 +16,7 @@ export const appPorts = (index: number) => ({
 
 export const isAppIndex = (index: number): boolean => Number.isInteger(index) && index >= 0 && index <= 9;
 
-/** The rule `isAppIndex` checks, worded for a refusal. */
+/** The rule `isAppIndex` checks, worded for a rejection. */
 export const appIndexRule = 'a whole number from 0 to 9';
 
 interface SiblingApp {

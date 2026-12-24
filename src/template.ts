@@ -3,8 +3,8 @@ import { cp, mkdir, rm } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import git from 'isomorphic-git';
 import http from 'isomorphic-git/http/node';
-import type { Answers } from './answers';
 import { step } from './display';
+import type { Inputs } from './inputs';
 
 export const templateRepository = 'cellajs/cella';
 
@@ -30,7 +30,7 @@ export function pickLatestReleaseTag(tags: string[]): string | null {
 
 /**
  * The latest template release: its tag from the git tags, over the transport the clone uses, so the GitHub API limit
- * for callers without a token cannot hide it; its date (YYYY-MM-DD) from that API when it answers. Null offline.
+ * for callers without a token cannot hide it; its date (YYYY-MM-DD) from that API when it responds. Null offline.
  */
 export async function fetchLatestRelease(): Promise<{ tag: string; date?: string } | null> {
   const refs = await git
@@ -53,7 +53,7 @@ export async function fetchLatestCommit(): Promise<{ sha: string; message: strin
   return { sha: data.sha, message, date: data.commit?.author?.date?.slice(0, 10) ?? 'unknown' };
 }
 
-/** A GitHub API answer about the template, or null: callers without a token have a low limit. */
+/** A GitHub API response about the template, or null: callers without a token have a low limit. */
 async function fetchGithub<T>(path: string): Promise<T | null> {
   try {
     const url = `https://api.github.com/repos/${templateRepository}/${path}`;
@@ -72,7 +72,7 @@ const isLocalPath = (path: string): boolean => path.startsWith('/') || path.star
  * @returns The template commit the files come from; null when isomorphic-git cannot resolve a local checkout's `HEAD`,
  * as in a linked worktree.
  */
-export async function getTemplate({ template, templateRef, targetFolder, name }: Answers): Promise<string | null> {
+export async function getTemplate({ template, templateRef, targetFolder, name }: Inputs): Promise<string | null> {
   if (!template || !isLocalPath(template)) {
     step(`downloading cella template${templateRef ? ` (${templateRef})` : ''}`);
     const url = githubGitUrl(template ?? templateRepository);

@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import git from 'isomorphic-git';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-// A run that fails after writing files prints the failure once and leaves nothing behind for the next run to refuse
+// A run that fails after writing files prints the failure once and leaves nothing behind for the next run to reject
 describe('a failed create', () => {
   const root = mkdtempSync(join(tmpdir(), 'create-cella-cleanup-'));
   const template = join(root, 'template');
