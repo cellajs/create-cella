@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stripForks } from '../src/app-files';
+import { stripForks, withoutLegalClaims } from '../src/app-files';
 
 const withForks = `export default defineConfig({
   settings: {
@@ -51,5 +51,45 @@ describe('stripForks', () => {
 
   it('returns a config without forks unchanged', () => {
     expect(stripForks(withoutForks)).toBe(withoutForks);
+  });
+});
+
+const legalConfig = `/** Processors of the app's own, listed after the template's. */
+export const appSubprocessors: Subprocessor[] = [
+  {
+    slug: 'monitor',
+    servicesProvided: ['Error monitoring'],
+  },
+];
+
+export const appDataTypes: SharedDataType[] = [];
+
+/** Accessibility review results the statement shows. */
+export const accessibilityReview: AccessibilityReview = {
+  standard: 'WCAG 2.2 Level AA',
+  reviewedAt: '2026-10-03',
+  limitations: [
+    { description: 'Long names are cut off.', criteria: ['1.4.12'] },
+  ],
+  report: { pdfUrl: '/static/report.pdf' },
+};
+`;
+
+describe('withoutLegalClaims', () => {
+  // The privacy page and the accessibility statement show these to the app's users
+  it('empties the processors and the accessibility review, and keeps the rest', () => {
+    expect(withoutLegalClaims(legalConfig)).toBe(`/** Processors of the app's own, listed after the template's. */
+export const appSubprocessors: Subprocessor[] = [];
+
+export const appDataTypes: SharedDataType[] = [];
+
+/** Accessibility review results the statement shows. */
+export const accessibilityReview: AccessibilityReview = {
+  standard: 'WCAG 2.2 Level AA',
+  reviewedAt: null,
+  limitations: [],
+  report: null,
+};
+`);
   });
 });

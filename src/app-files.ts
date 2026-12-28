@@ -33,8 +33,12 @@ interface Manifest {
   copy: Record<string, string>;
   /** Template path to the symlink's path in the app. */
   link: Record<string, string>;
-  /** An older template names no `changelogPage` or `developmentConfig`: the app keeps that file as the template has it. */
-  edit: Record<(typeof editNames)[number], string> & { changelogPage?: string; developmentConfig?: string };
+  /** An older template names none of the optional paths: the app keeps that file as the template has it. */
+  edit: Record<(typeof editNames)[number], string> & {
+    changelogPage?: string;
+    developmentConfig?: string;
+    legalConfig?: string;
+  };
 }
 
 /** @throws When the template has no manifest, or its manifest names no path for an edit this version makes. */
@@ -99,6 +103,8 @@ export async function writeAppFiles({ targetFolder, name, appIndex, adminEmail }
         source.replace(/^\n?(?:[ \t]*\/\/[^\n]*\n)?[ \t]*monitoring:[^\n]*\n/m, ''),
       );
     }
+
+    if (paths.legalConfig) await rewrite(paths.legalConfig, withoutLegalClaims);
 
     // The app's own identity: the template's metadata keys stay, emptied, for the app to fill in
     await rewrite('package.json', (source) => {
@@ -193,4 +199,14 @@ export function stripForks(source: string): string {
     /^(?:[ \t]*\/\/[^\n]*\n)?([ \t]*)forks:\s*\[(?:[^\n]*|[\s\S]*?\n\1)\],?[ \t]*\n(?:[ \t]*\n)?/m,
     '',
   );
+}
+
+/** The source of the app's legal config without what only the template's own site can claim: its monitoring processor and its accessibility review. */
+export function withoutLegalClaims(source: string): string {
+  return source
+    .replace(/^(export const appSubprocessors\b[^=\n]*= )\[\n[\s\S]*?\n\];$/m, '$1[];')
+    .replace(
+      /^(export const accessibilityReview\b[^=\n]*= )\{\n[\s\S]*?\n\};$/m,
+      "$1{\n  standard: 'WCAG 2.2 Level AA',\n  reviewedAt: null,\n  limitations: [],\n  report: null,\n};",
+    );
 }
