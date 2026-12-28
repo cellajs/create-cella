@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.7](https://github.com/cellajs/create-cella/compare/create-cella-0.6.6...create-cella-0.6.7) (2026-12-28)
+
+
+### 🐞 Bug fixes
+
+* a new app claims neither the template's monitoring processor nor its accessibility review ([#80](https://github.com/cellajs/create-cella/issues/80)) ([ae90314](https://github.com/cellajs/create-cella/commit/ae9031472c692a616288f1854fe14e4b1b7340a7))
+
 ## [0.6.6](https://github.com/cellajs/create-cella/compare/create-cella-0.6.5...create-cella-0.6.6) (2026-12-24)
 
 
