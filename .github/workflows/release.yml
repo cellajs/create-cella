@@ -111,4 +111,4 @@ jobs:
           path: package
 
       - name: Publish to npm
-        run: npm publish package/*.tgz --provenance --access public
+        run: npm publish ./package/*.tgz --provenance --access public
